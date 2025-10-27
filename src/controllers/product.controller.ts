@@ -1,5 +1,5 @@
-import { Request, Response, NextFunction } from "express";
-import productService from "../services/productService";
+import { Request, Response, NextFunction } from 'express';
+import productService from '../services/product.service';
 
 /**
  * Create a new product
@@ -12,13 +12,13 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
     res.status(201).json({
       success: true,
       data: product,
-      message: "Product created successfully",
+      message: 'Product created successfully'
     });
   } catch (error) {
-    const errorMessage = (error as Error).message || "Error creating product";
+    const errorMessage = (error as Error).message || 'Error creating product';
     res.status(400).json({
       success: false,
-      error: errorMessage,
+      error: errorMessage
     });
   }
 };
@@ -34,13 +34,13 @@ export const getAllProducts = async (req: Request, res: Response, next: NextFunc
     res.status(200).json({
       success: true,
       count: products.length,
-      data: products,
+      data: products
     });
   } catch (error) {
-    const errorMessage = (error as Error).message || "Error fetching products";
+    const errorMessage = (error as Error).message || 'Error fetching products';
     res.status(500).json({
       success: false,
-      error: errorMessage,
+      error: errorMessage
     });
   }
 };
@@ -57,20 +57,20 @@ export const getProductById = async (req: Request, res: Response, next: NextFunc
     if (!product) {
       res.status(404).json({
         success: false,
-        error: "Product not found",
+        error: 'Product not found'
       });
       return;
     }
 
     res.status(200).json({
       success: true,
-      data: product,
+      data: product
     });
   } catch (error) {
-    const errorMessage = (error as Error).message || "Error fetching product";
+    const errorMessage = (error as Error).message || 'Error fetching product';
     res.status(500).json({
       success: false,
-      error: errorMessage,
+      error: errorMessage
     });
   }
 };
@@ -87,20 +87,20 @@ export const updateProduct = async (req: Request, res: Response, next: NextFunct
     res.status(200).json({
       success: true,
       data: product,
-      message: "Product updated successfully",
+      message: 'Product updated successfully'
     });
   } catch (error) {
-    const errorMessage = (error as Error).message || "Error updating product";
+    const errorMessage = (error as Error).message || 'Error updating product';
 
-    if (errorMessage.includes("not found")) {
+    if (errorMessage.includes('not found')) {
       res.status(404).json({
         success: false,
-        error: errorMessage,
+        error: errorMessage
       });
     } else {
       res.status(500).json({
         success: false,
-        error: errorMessage,
+        error: errorMessage
       });
     }
   }
@@ -117,20 +117,20 @@ export const deleteProduct = async (req: Request, res: Response, next: NextFunct
 
     res.status(200).json({
       success: true,
-      message: "Product deleted successfully",
+      message: 'Product deleted successfully'
     });
   } catch (error) {
-    const errorMessage = (error as Error).message || "Error deleting product";
+    const errorMessage = (error as Error).message || 'Error deleting product';
 
-    if (errorMessage.includes("not found")) {
+    if (errorMessage.includes('not found')) {
       res.status(404).json({
         success: false,
-        error: errorMessage,
+        error: errorMessage
       });
     } else {
       res.status(500).json({
         success: false,
-        error: errorMessage,
+        error: errorMessage
       });
     }
   }
